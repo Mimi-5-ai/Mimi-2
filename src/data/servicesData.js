@@ -80,7 +80,7 @@ export const services = [
 
 // ── فئات الخدمات (الأيقونات) ────────────────────────────
 export const categories = [
-  { image: websiteImg, label: "موقع تعريفية", serviceId: "website" },
+  { image: websiteImg, label: "موقع تعريفي", serviceId: "website" },
   { image: storeImg, label: "متاجر إلكترونية", serviceId: "store" },
   { image: landingImg, label: "صفحات هبوط", serviceId: "landing" },
   { image: uiImg, label: "UI واجهات", serviceId: null },

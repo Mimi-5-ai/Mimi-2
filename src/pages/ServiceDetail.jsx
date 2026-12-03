@@ -1,4 +1,5 @@
 import theme from "../styles/theme";
+import { Check, Clock3, Headphones, ListChecks, PencilLine } from "lucide-react";
 
 export default function ServiceDetail({ service, onBack, onContact }) {
   return (
@@ -22,12 +23,7 @@ export default function ServiceDetail({ service, onBack, onContact }) {
 
         {/* بطاقة رئيسية */}
         <div style={{ background: "white", borderRadius: 20, padding: 24, boxShadow: "0 4px 20px rgba(0,0,0,0.08)", marginBottom: 16 }}>
-          <span style={{ background: service.badgeColor, color: "white", fontSize: 12, fontWeight: 700, padding: "3px 10px", borderRadius: 20, display: "inline-block", marginBottom: 10 }}>
-            {service.badge}
-          </span>
-          <h1 style={{ fontSize: 26, fontWeight: 900, display: "flex", alignItems: "center", gap: 8 }}>
-            <span>{service.emoji}</span>{service.title}
-          </h1>
+          <h1 style={{ fontSize: 26, fontWeight: 900 }}>{service.title}</h1>
           <p style={{ color: theme.gray, fontSize: 14, marginTop: 6, lineHeight: 1.6 }}>{service.desc}</p>
 
           <div style={{ display: "flex", alignItems: "flex-end", gap: 8, marginTop: 16, paddingTop: 16, borderTop: `1px solid ${theme.greenPale}` }}>
@@ -46,18 +42,18 @@ export default function ServiceDetail({ service, onBack, onContact }) {
 
         {/* تفاصيل الباقة */}
         <div style={{ background: "white", borderRadius: 20, padding: 20, boxShadow: "0 2px 12px rgba(0,0,0,0.05)", marginBottom: 16 }}>
-          <h3 style={{ fontWeight: 800, marginBottom: 14, fontSize: 16 }}>📋 تفاصيل الباقة</h3>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+          <h3 style={{ fontWeight: 800, marginBottom: 14, fontSize: 16 }}>تفاصيل الباقة</h3>
+          <div className="service-detail-grid">
             {[
-              { icon: "⏱️", label: "مدة التسليم", value: service.details.duration },
-              { icon: "✏️", label: "التعديلات",   value: service.details.revisions },
-              { icon: "🛡️", label: "الدعم الفني", value: service.details.support   },
-              { icon: "🌟", label: "الجودة",       value: "احترافية 100%"           },
-            ].map(item => (
-              <div key={item.label} style={{ background: theme.cream, borderRadius: 12, padding: 12 }}>
-                <div style={{ fontSize: 20, marginBottom: 4 }}>{item.icon}</div>
-                <div style={{ fontSize: 11, color: theme.gray }}>{item.label}</div>
-                <div style={{ fontWeight: 700, fontSize: 13, marginTop: 2 }}>{item.value}</div>
+              { Icon: Clock3, label: "مدة التسليم", value: service.details.duration },
+              { Icon: PencilLine, label: "التعديلات", value: service.details.revisions },
+              { Icon: Headphones, label: "الدعم الفني", value: service.details.support },
+              { Icon: ListChecks, label: "إضافات الباقة", value: `${service.details.extras.length} عناصر` },
+            ].map(({ Icon, label, value }) => (
+              <div key={label} style={{ background: theme.cream, borderRadius: 12, padding: 12 }}>
+                <Icon size={18} color={theme.green} strokeWidth={1.8} style={{ marginBottom: 6 }} aria-hidden="true" />
+                <div style={{ fontSize: 11, color: theme.gray }}>{label}</div>
+                <div style={{ fontWeight: 700, fontSize: 13, marginTop: 2 }}>{value}</div>
               </div>
             ))}
           </div>
@@ -65,10 +61,12 @@ export default function ServiceDetail({ service, onBack, onContact }) {
 
         {/* ما يشمله العرض */}
         <div style={{ background: "white", borderRadius: 20, padding: 20, boxShadow: "0 2px 12px rgba(0,0,0,0.05)", marginBottom: 16 }}>
-          <h3 style={{ fontWeight: 800, marginBottom: 14, fontSize: 16 }}>✅ ما يشمله العرض</h3>
+          <h3 style={{ fontWeight: 800, marginBottom: 14, fontSize: 16 }}>ما يشمله العرض</h3>
           {[...service.features, ...service.details.extras].map(f => (
             <div key={f} style={{ display: "flex", alignItems: "center", gap: 10, padding: "9px 0", borderBottom: `1px solid ${theme.greenPale}` }}>
-              <div style={{ width: 22, height: 22, background: theme.greenPale, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, color: theme.green, flexShrink: 0 }}>✓</div>
+              <div style={{ width: 22, height: 22, background: theme.greenPale, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", color: theme.green, flexShrink: 0 }}>
+                <Check size={14} strokeWidth={2.5} aria-hidden="true" />
+              </div>
               <span style={{ fontSize: 14, fontWeight: 600 }}>{f}</span>
             </div>
           ))}
@@ -79,7 +77,7 @@ export default function ServiceDetail({ service, onBack, onContact }) {
           onClick={onContact}
           style={{ width: "100%", background: theme.green, color: "white", border: "none", padding: "15px", borderRadius: 14, fontFamily: "'Cairo', sans-serif", fontSize: 16, fontWeight: 700, cursor: "pointer", marginBottom: 10, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}
         >
-          🛒 اطلب الآن
+          اطلب الآن
         </button>
         <button
           onClick={onBack}

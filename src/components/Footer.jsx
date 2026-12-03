@@ -9,8 +9,7 @@ export default function Footer() {
       fontSize: 12,
       direction: "rtl"
     }}>
-      {/* اسم البراند الأصلي */}
-      <div style={{ fontWeight: 900, fontSize: 18, color: theme.green || "#1e4d3a", marginBottom: 4 }}></div>
+      <div style={{ fontWeight: 900, fontSize: 18, color: theme.green || "#1e4d3a", marginBottom: 4 }}>SOUL</div>
 
       {/* 📜 كرت توثيق العمل الحر الاحترافي (نفس التصميم الموزون والترتيب الصحيح) */}
       <div style={{

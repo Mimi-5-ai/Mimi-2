@@ -18,7 +18,6 @@ export default function App() {
   const [page, setPage]                       = useState("home"); // "home" | "service" | "project"
   const [selectedService, setSelectedService] = useState(null);
   const [selectedProject, setSelectedProject] = useState(null);
-  const [cartCount]                           = useState(0);
   const scrollPositionRef                     = useRef(0);
 
   const openService = (service) => {
@@ -45,31 +44,11 @@ export default function App() {
     setTimeout(() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }), 100);
   };
 
-  const scrollToSection = (id) => {
-    if (page !== "home") {
-      setPage("home");
-      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 100);
-    } else {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <div dir="rtl" style={{ fontFamily: "'Cairo', 'Tajawal', sans-serif", background: theme.cream, minHeight: "100vh", color: theme.dark }}>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background: ${theme.cream}; }
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: ${theme.greenPale}; }
-        ::-webkit-scrollbar-thumb { background: ${theme.greenLight}; border-radius: 10px; }
-      `}</style>
-
       {page === "home" && (
         <Navbar
-          cartCount={cartCount}
           onLogoClick={goHome}
-          onCartClick={() => scrollToSection("services")}
         />
       )}
 

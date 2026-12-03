@@ -2,7 +2,9 @@ import theme from "../styles/theme";
 import { projects } from "../data/servicesData";
 import AnimSection from "./AnimSection";
 import SectionHeader from "./SectionHeader";
-import * as Lucide from "lucide-react"; // 👈 استيراد مكتبة الأيقونات المودرن
+import { LayoutDashboard, Link2, ShieldCheck, Stethoscope, Ticket, Watch } from "lucide-react";
+
+const projectIcons = { ShieldCheck, Watch, LayoutDashboard, Link2, Stethoscope, Ticket };
 
 export default function Portfolio({ onProjectOpen }) {
   return (
@@ -16,28 +18,25 @@ export default function Portfolio({ onProjectOpen }) {
       />
       
       {/* شبكة عرض المشاريع */}
-      <div 
-        style={{ 
-          display: "grid", 
-          gridTemplateColumns: "1fr 1fr", 
-          gap: 12 
-        }}
-      >
+      <div className="project-grid">
         {projects.map((p, i) => {
-          // 👈 جلب الأيقونة المحددة لكل مشروع ديناميكياً بناءً على اسمها في ملف البيانات
-          const IconComponent = Lucide[p.icon];
+          const IconComponent = projectIcons[p.icon];
 
           return (
-            <div
+            <button
+              type="button"
               key={i}
               onClick={() => onProjectOpen(p)}
+              className="project-card"
               style={{ 
                 background: "white", 
                 borderRadius: 18, 
                 padding: 18, 
+                border: "none",
                 boxShadow: "0 2px 10px rgba(0,0,0,0.05)", 
                 cursor: "pointer", 
-                transition: "all 0.3s" 
+                transition: "all 0.3s",
+                textAlign: "right",
               }}
               onMouseEnter={(e) => { 
                 e.currentTarget.style.transform = "translateY(-4px)"; 
@@ -89,7 +88,7 @@ export default function Portfolio({ onProjectOpen }) {
               >
                 {p.type}
               </div>
-            </div>
+            </button>
           );
         })}
       </div>

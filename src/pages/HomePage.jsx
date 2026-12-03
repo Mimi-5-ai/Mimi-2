@@ -17,12 +17,12 @@ export default function HomePage({ onServiceOpen, onProjectOpen }) {
         onScrollToPortfolio={() => scrollTo("portfolio")}
       />
 
-      <div style={{ padding: "0 16px", maxWidth: 640, margin: "0 auto" }}>
+      <div className="page-content">
         <Categories
           onServiceOpen={onServiceOpen}
           onScrollToServices={() => scrollTo("services")}
         />
-        <Services   onServiceOpen={onServiceOpen} />
+        <Services onServiceOpen={onServiceOpen} />
         <Portfolio  onProjectOpen={onProjectOpen} />
         <Testimonials /> {/* 👈 استبدال المكون هنا ليعرض اللوحة التفاعلية الجديدة */}
         <FAQ />

@@ -23,7 +23,7 @@ export default function Contact() {
   };
 
   return (
-    <StyledContactWrapper>
+    <StyledContactWrapper id="contact">
       <div className="contact-card">
         <div style={{ textAlign: "center", marginBottom: 24 }}>
           <span style={{ color: theme.green, fontSize: 13, fontWeight: 700 }}>ابدأ مشروعك</span>
