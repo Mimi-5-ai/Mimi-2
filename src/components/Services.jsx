@@ -34,6 +34,18 @@ export default function Services({ onServiceOpen }) {
 
             <div className="service-card-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10 }}>
               <div>
+                <span style={{
+                  display: "inline-block",
+                  background: s.badgeColor,
+                  color: "white",
+                  borderRadius: 20,
+                  padding: "3px 9px",
+                  fontSize: 10,
+                  fontWeight: 700,
+                  marginBottom: 6,
+                }}>
+                  {s.badge}
+                </span>
                 <h3 style={{ fontSize: 18, fontWeight: 800 }}>
                   {s.title}
                 </h3>
@@ -43,6 +55,31 @@ export default function Services({ onServiceOpen }) {
                 <div style={{ fontSize: 22, fontWeight: 900, color: theme.green }}>{s.price} <span style={{ fontSize: 12 }}>ر.س</span></div>
               </div>
             </div>
+
+            <p style={{ color: theme.gray, fontSize: 12, lineHeight: 1.7, marginBottom: 12 }}>
+              {s.desc}
+            </p>
+
+            <ul style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 6,
+              listStyle: "none",
+              marginBottom: 14,
+            }}>
+              {s.features.slice(0, 3).map((feature) => (
+                <li key={feature} style={{
+                  background: theme.cream,
+                  color: theme.green,
+                  borderRadius: 8,
+                  padding: "4px 8px",
+                  fontSize: 10,
+                  fontWeight: 700,
+                }}>
+                  {feature}
+                </li>
+              ))}
+            </ul>
 
             <div className="service-actions">
               <button

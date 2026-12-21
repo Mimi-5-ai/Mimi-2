@@ -3,6 +3,9 @@ import styled from "styled-components";
 import theme from "../styles/theme";
 import { contacts } from "../data/servicesData";
 
+const whatsappContact = contacts.find(({ label }) => label === "واتساب");
+const orderMessage = encodeURIComponent("مرحبًا، أرغب في الاستفسار عن خدمات SOUL.");
+
 export default function Contact() {
   // دالة مخصصة لإرجاع الشعار الصحيح (واتساب أو تيك توك فقط)
   const getSvgIcon = (label) => {
@@ -51,16 +54,14 @@ export default function Contact() {
           ))}
         </div>
 
-        {/* ⚡ الزر التفاعلي الشغال بالملّي المتجه للواتساب مباشرة ⚡ */}
-        <button 
+        <a
           className="submit-btn"
-          onClick={() => {
-            const message = "";
-            window.open(`https://wa.me/966595139906?text=${encodeURIComponent(message)}`, '_blank');
-          }}
+          href={`${whatsappContact.href}?text=${orderMessage}`}
+          target="_blank"
+          rel="noopener noreferrer"
         >
           أرسل طلبك الآن
-        </button>
+        </a>
       </div>
     </StyledContactWrapper>
   );
@@ -178,6 +179,7 @@ const StyledContactWrapper = styled.div`
     justify-content: center;
     gap: 8px;
     transition: opacity 0.2s;
+    text-decoration: none;
   }
   .submit-btn:hover {
     opacity: 0.9;

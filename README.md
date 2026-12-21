@@ -1,33 +1,26 @@
-# SOUL — موقع بورتفوليو
+# SOUL — موقع تصميم المواقع والمتاجر
 
 ## 🚀 تشغيل المشروع
 
 ```bash
-# 1. تثبيت المكتبات
 npm install
-
-# 2. تشغيل السيرفر المحلي
 npm run dev
 ```
 
-ثم افتح المتصفح على: `http://localhost:5173`
+افتح `http://localhost:5173` لمعاينة الموقع محليًا.
 
 ## 📁 هيكل الملفات
 
 ```
-soul-website/
-├── index.html                        ← نقطة دخول HTML
-├── vite.config.js                    ← إعدادات Vite
-├── package.json                      ← المكتبات والأوامر
-├── public/
-│   └── favicon.svg                   ← أيقونة الموقع
-└── src/
-    ├── main.jsx                      ← نقطة دخول React
-    ├── soul-portfolio.jsx            ← الملف الرئيسي (JSX)
-    ├── styles/
-    │   └── theme.js                  ← ألوان الموقع
-    └── data/
-        └── servicesData.js           ← الخدمات والمحتوى
+index.html                 إعدادات الصفحة وبيانات SEO
+src/
+├── main.jsx                نقطة دخول React
+├── soul-portfolio.jsx      إدارة الصفحات
+├── components/             مكونات وأقسام الموقع
+├── pages/                  الصفحة الرئيسية وتفاصيل الخدمات والمشاريع
+├── data/servicesData.js    الخدمات والأسعار والمحتوى
+└── styles/                 تنسيقات الموقع وألوانه
+public/                     الشعار وصور المشاريع
 ```
 
 ## ✏️ تعديل المحتوى
@@ -35,8 +28,9 @@ soul-website/
 | تريد تعديل | افتح |
 |---|---|
 | الألوان | `src/styles/theme.js` |
-| الأسعار والخدمات | `src/data/servicesData.js` |
-| التصميم والـ Layout | `src/soul-portfolio.jsx` |
+| الأسعار والخدمات والأسئلة الشائعة | `src/data/servicesData.js` |
+| بيانات الصفحة وSEO | `index.html` |
+| تنسيق الموقع العام | `src/styles/site.css` |
 
 ## 📦 البناء للنشر
 
